@@ -1,0 +1,11 @@
+name: check
+on: push
+jobs:
+  videotoolbox:
+    runs-on: macos-15
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: sysctl -n machdep.cpu.brand_string; sw_vers
+      - run: ./apple-tests video_decoders --test-threads=1 --nocapture
+        timeout-minutes: 2
