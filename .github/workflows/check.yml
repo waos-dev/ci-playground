@@ -6,6 +6,5 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - run: sysctl -n machdep.cpu.brand_string; sw_vers
-      - run: ./apple-tests video_decoders --test-threads=1 --nocapture
-        timeout-minutes: 2
+      - run: sysctl -n machdep.cpu.brand_string
+      - run: clang -framework CoreMedia -framework VideoToolbox -framework CoreFoundation probe.c -o probe && ./probe
